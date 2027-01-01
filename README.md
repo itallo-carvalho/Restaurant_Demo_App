@@ -1,114 +1,80 @@
-# 🍺 ZEN Pub - Sistema de Pedidos Online
+# ZEN Pub — Sistema de Pedidos para Restaurantes
 
-Sistema completo de pedidos para restaurantes/pubs com divisão automática de conta, interface para cozinha/bar e design moderno.
+Aplicação web de pedidos para restaurantes e pubs, com visões separadas para cliente, salão, cozinha e bar. Projeto de portfólio construído a partir de um problema real de operação: pedido feito na mesa, dividido entre as pessoas e roteado para quem prepara.
 
-## 🎯 O que tem aqui
+**Demo ao vivo:** https://itallo-carvalho.github.io/Restaurant_Demo_App/
 
-- **App do Cliente**: Pedidos direto do celular com divisão de conta
-- **Painel Cozinha**: Visualização dos pedidos em tempo real
-- **Painel Bar**: Separado para drinks e bebidas
-- **Painel Salão**: Chamados de garçom e gerente
-- **Design Responsivo**: Funciona em qualquer dispositivo
+## O problema
 
-## 🚀 Como rodar localmente
+Em bar e restaurante pequeno, o pedido passa por garçom, papel e grito pra cozinha. Isso gera erro, demora e conta dividida na calculadora no fim da noite. Este app simula o fluxo completo na tela do celular do cliente, sem precisar instalar nada.
 
-```bash
-# Instalar dependências
-npm install
+## Funcionalidades
 
-# Rodar em modo desenvolvimento
-npm run dev
+- **App do cliente** — cardápio, carrinho e pedido direto do celular
+- **Divisão de conta** — split automático por pessoa
+- **Painel da cozinha** — pedidos de comida em tempo real
+- **Painel do bar** — drinks e bebidas separados da cozinha
+- **Painel do salão** — chamados de garçom e gerente
+- **Histórico de pedidos** da mesa
+- **Design responsivo** — funciona em celular, tablet e desktop
 
-# Build para produção
-npm run build
+Use o alternador no canto inferior esquerdo para trocar entre as visões (App, Salão, Cozinha e Bar) e ver o mesmo pedido andando pelo fluxo.
 
-# Preview do build
-npm run preview
-```
+## Stack
 
-O app vai abrir em `http://localhost:3000`
-
-## 📦 Deploy no Netlify
-
-1. Faça o build do projeto:
-```bash
-npm run build
-```
-
-2. A pasta `dist/` contém os arquivos prontos para deploy
-
-3. No Netlify:
-   - Arraste a pasta `dist/` para o dashboard
-   - OU conecte o repositório Git
-   - Build command: `npm run build`
-   - Publish directory: `dist`
-
-## 🎨 Personalização
-
-### Cores do tema (tailwind.config.js)
-```js
-colors: {
-  pub: {
-    bg: '#1a1410',      // Fundo escuro
-    copper: '#b87333',  // Cobre/dourado
-    brick: '#cb4154',   // Vermelho tijolo
-    // ... outras cores
-  }
-}
-```
-
-### Cardápio (src/constants.ts)
-Edite o array `MENU_ITEMS` para adicionar/remover itens
-
-### Número da mesa
-Por padrão está fixo em Mesa 07. Para mudar, procure por `tableNumber: 7` no código.
-
-## 🛠️ Stack
-
-- React 18
-- TypeScript
+- React 18 + TypeScript
 - Vite
 - Tailwind CSS
 - Lucide Icons
+- Deploy contínuo no GitHub Pages via GitHub Actions
 
-## 📱 Features
+## Como rodar localmente
 
-- ✅ Split de conta por pessoa
-- ✅ Carrinho em tempo real
-- ✅ Histórico de pedidos
-- ✅ Chamadas de garçom/gerente
-- ✅ Interface administrativa
-- ✅ 100% standalone (sem backend)
-- ✅ Imagens do Unsplash
-- ✅ Animações suaves
-
-## 🔧 Estrutura de Pastas
-
-```
-zen-pub-app/
-├── src/
-│   ├── components/     # Componentes reutilizáveis
-│   ├── App.tsx        # Componente principal
-│   ├── main.tsx       # Entry point
-│   ├── types.ts       # TypeScript types
-│   ├── constants.ts   # Cardápio e dados
-│   └── index.css      # Estilos globais
-├── index.html
-├── package.json
-└── vite.config.ts
+```bash
+npm install
+npm run dev
 ```
 
-## 💡 Dicas
+O app abre em `http://localhost:3000`.
 
-- Use o canto inferior esquerdo para alternar entre visões (App/Salão/Cozinha/Bar)
-- Todas as imagens vêm do Unsplash - substitua por suas próprias fotos
-- O estado é mantido em memória - refresh limpa tudo
-- Para produção real, adicione um backend (Firebase, Supabase, etc)
+Build de produção:
 
-## 📄 Licença
+```bash
+npm run build
+npm run preview
+```
 
-MIT - Use como quiser
+## Estrutura
 
----
+```
+src/
+├── components/    # Componentes reutilizáveis
+├── App.tsx        # Fluxo principal e visões (cliente, salão, cozinha, bar)
+├── constants.ts   # Cardápio e dados de exemplo
+├── types.ts       # Tipos TypeScript do domínio (pedido, item, mesa)
+├── main.tsx       # Entry point
+└── index.css      # Estilos globais
+```
 
-Feito para o ZEN Pub 🤘🍺
+## Personalização
+
+- **Cardápio:** edite o array `MENU_ITEMS` em `src/constants.ts`
+- **Cores do tema:** `tailwind.config.js`
+- **Número da mesa:** procure por `tableNumber` no código
+
+## Limitações e próximos passos
+
+Esta é uma demo front-end, sem backend: o estado vive em memória e um refresh limpa os pedidos. Para produção real, os próximos passos seriam:
+
+- Backend com persistência de pedidos (Supabase ou Firebase)
+- Autenticação por mesa via QR Code
+- Painel administrativo com relatórios de venda
+- Impressão de comanda na cozinha
+
+## Autor
+
+Itallo Carvalho — produção farmacêutica (SAP e Cogtive), programando em PHP, Python e SQL, com foco em automação e dados. Anápolis, GO.
+
+## Licença
+
+MIT
